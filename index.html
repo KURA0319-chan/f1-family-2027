@@ -21,7 +21,7 @@
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
 
   <!-- Custom F1 TV Styles & Animations -->
-  <link rel="stylesheet" href="./src/styles/app.css" />
+  <link rel="stylesheet" href="./src/styles/app.css?v=2027.8" />
 </head>
 <body class="min-h-screen flex flex-col">
   <!-- 頂部導覽列（電腦端完整導覽 + 手機端精簡品牌列） -->
@@ -58,21 +58,21 @@
     </div>
   </main>
 
-  <!-- 手機端固定底部導覽列 -->
-  <nav class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur border-t border-gray-200 shadow-[0_-4px_16px_rgba(0,0,0,0.06)] flex items-center" aria-label="手機底部導覽列">
-    <button type="button" data-nav-tab="leaderboard" data-nav-device="mobile">
+  <!-- 手機端 Apple Liquid Glass 懸浮液態玻璃底部導覽列 -->
+  <nav class="md:hidden z-40 flex items-center gap-1 liquid-glass-dock" aria-label="手機底部導覽列">
+    <button type="button" data-nav-tab="leaderboard" data-nav-device="mobile" class="liquid-tab-btn">
       <span class="text-xl leading-none">🏆</span>
       <span class="text-[11px] mt-1">排行</span>
     </button>
-    <button type="button" data-nav-tab="predict" data-nav-device="mobile">
+    <button type="button" data-nav-tab="predict" data-nav-device="mobile" class="liquid-tab-btn">
       <span class="text-xl leading-none">🏁</span>
       <span class="text-[11px] mt-1">預測</span>
     </button>
-    <button type="button" data-nav-tab="map" data-nav-device="mobile">
+    <button type="button" data-nav-tab="map" data-nav-device="mobile" class="liquid-tab-btn">
       <span class="text-xl leading-none">🗺️</span>
       <span class="text-[11px] mt-1">地圖與賽程</span>
     </button>
-    <button type="button" data-nav-tab="settings" data-nav-device="mobile">
+    <button type="button" data-nav-tab="settings" data-nav-device="mobile" class="liquid-tab-btn">
       <span class="text-xl leading-none">⚙️</span>
       <span class="text-[11px] mt-1">設定</span>
     </button>
@@ -102,6 +102,6 @@
   <!-- 選配本機設定檔（不存在時不影響載入） -->
   <script src="./config.js" onerror="window.__F1_CONFIG__ = window.__F1_CONFIG__ || {};"></script>
   <!-- 應用程式主入口 -->
-  <script type="module" src="./src/main.js?v=2027.7"></script>
+  <script type="module" src="./src/main.js?v=2027.8"></script>
 </body>
 </html>

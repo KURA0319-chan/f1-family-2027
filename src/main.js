@@ -30,9 +30,7 @@ function updateNavIndicators() {
         isActive ? 'bg-red-600 text-white shadow' : 'text-gray-300 hover:text-white hover:bg-white/10'
       }`;
     } else {
-      btn.className = `flex-1 flex flex-col items-center justify-center py-2 transition ${
-        isActive ? 'text-red-600 font-black' : 'text-gray-500 font-bold'
-      }`;
+      btn.className = isActive ? 'liquid-tab-btn liquid-tab-active' : 'liquid-tab-btn';
     }
   });
 }
