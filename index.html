@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>F1 FAMILY 2027 · 家族預測錦標賽</title>
+
+  <!-- Google Fonts: Montserrat (900 Italic) + Noto Sans TC (700/900) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@1,900&family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Leaflet.js -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+
+  <!-- Custom F1 TV Styles & Animations -->
+  <link rel="stylesheet" href="./src/styles/app.css" />
+</head>
+<body class="min-h-screen flex flex-col">
+  <!-- 頂部導覽列（電腦端完整導覽 + 手機端精簡品牌列） -->
+  <header class="carbon-header sticky top-0 z-40 text-white shadow-lg border-b-2 border-red-600">
+    <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-red-600 flex items-center justify-center font-f1 text-lg shadow">F1</div>
+        <div>
+          <h1 class="font-f1 text-lg sm:text-xl leading-none tracking-tight">F1 FAMILY <span class="text-red-500">2027</span></h1>
+          <div class="text-[10px] font-bold text-gray-400 tracking-wider">家族預測錦標賽 · LIVE TELEMETRY</div>
+        </div>
+      </div>
+
+      <!-- 電腦端頂部導覽 -->
+      <nav class="hidden md:flex items-center gap-1.5" aria-label="主導覽列">
+        <button type="button" data-nav-tab="leaderboard" data-nav-device="desktop">🏆 排行</button>
+        <button type="button" data-nav-tab="predict" data-nav-device="desktop">🏁 預測</button>
+        <button type="button" data-nav-tab="map" data-nav-device="desktop">🗺️ 地圖與賽程</button>
+        <button type="button" data-nav-tab="settings" data-nav-device="desktop">⚙️ 設定</button>
+      </nav>
+
+      <span id="sync-mode-badge" class="text-[11px] font-black px-2.5 py-1 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/30">
+        💾 本機離線模式
+      </span>
+    </div>
+  </header>
+
+  <!-- 主內容區 -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-3.5 sm:px-5 pt-4 pb-mobile-nav">
+    <div id="app-view-root">
+      <div class="bg-white rounded-2xl p-8 text-center shadow-sm border border-gray-200">
+        <div class="font-f1 text-xl text-red-600 animate-pulse">F1 FAMILY 2027 LOADING...</div>
+      </div>
+    </div>
+  </main>
+
+  <!-- 手機端固定底部導覽列 -->
+  <nav class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur border-t border-gray-200 shadow-[0_-4px_16px_rgba(0,0,0,0.06)] flex items-center" aria-label="手機底部導覽列">
+    <button type="button" data-nav-tab="leaderboard" data-nav-device="mobile">
+      <span class="text-xl leading-none">🏆</span>
+      <span class="text-[11px] mt-1">排行</span>
+    </button>
+    <button type="button" data-nav-tab="predict" data-nav-device="mobile">
+      <span class="text-xl leading-none">🏁</span>
+      <span class="text-[11px] mt-1">預測</span>
+    </button>
+    <button type="button" data-nav-tab="map" data-nav-device="mobile">
+      <span class="text-xl leading-none">🗺️</span>
+      <span class="text-[11px] mt-1">地圖與賽程</span>
+    </button>
+    <button type="button" data-nav-tab="settings" data-nav-device="mobile">
+      <span class="text-xl leading-none">⚙️</span>
+      <span class="text-[11px] mt-1">設定</span>
+    </button>
+  </nav>
+
+  <!-- 全域 Toast 提示 -->
+  <div id="app-toast" class="hidden" role="status" aria-live="polite"></div>
+
+  <!-- ES Module 快取更新對照表（確保更新版本時所有子模組立刻生效，不吃舊快取） -->
+  <script type="importmap">
+    {
+      "imports": {
+        "./src/data/familyData.js": "./src/data/familyData.js?v=2027.7",
+        "./src/data/driversData.js": "./src/data/driversData.js?v=2027.7",
+        "./src/data/circuitsData.js": "./src/data/circuitsData.js?v=2027.7",
+        "./src/engine/raceWindow.js": "./src/engine/raceWindow.js?v=2027.7",
+        "./src/services/storageService.js": "./src/services/storageService.js?v=2027.7",
+        "./src/services/icsExporter.js": "./src/services/icsExporter.js?v=2027.7",
+        "./src/ui/leaderboardView.js": "./src/ui/leaderboardView.js?v=2027.7",
+        "./src/ui/predictView.js": "./src/ui/predictView.js?v=2027.7",
+        "./src/ui/mapScheduleView.js": "./src/ui/mapScheduleView.js?v=2027.7",
+        "./src/ui/settingsView.js": "./src/ui/settingsView.js?v=2027.7"
+      }
+    }
+  </script>
+
+  <!-- 選配本機設定檔（不存在時不影響載入） -->
+  <script src="./config.js" onerror="window.__F1_CONFIG__ = window.__F1_CONFIG__ || {};"></script>
+  <!-- 應用程式主入口 -->
+  <script type="module" src="./src/main.js?v=2027.7"></script>
+</body>
+</html>

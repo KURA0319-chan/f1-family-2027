@@ -1,0 +1,25 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // 操作者 Gmail 白名單：只需填入「有 Gmail 且會負責登入操作／代填的人（1～4 組皆可）」
+    // 沒有 Gmail 的成員不需填寫信箱，已登入之白名單帳號可自由幫全部 4 位成員代填預測與鎖單。
+    function isAuthorizedOperator() {
+      return request.auth != null
+        && request.auth.token.email_verified == true
+        && request.auth.token.email in [
+          'operator1@gmail.com',
+          'operator2@gmail.com'
+        ];
+    }
+
+    // 2027 賽季資料結構：seasons/2027/config/meta, meta/rankHistory, races/round_01..24
+    match /seasons/{seasonId}/{document=**} {
+      allow read, write: if isAuthorizedOperator();
+    }
+
+    // 預設拒絕其餘未授權集合
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

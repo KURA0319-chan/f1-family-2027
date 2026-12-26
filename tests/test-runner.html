@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>F1 FAMILY 2027 — 算分引擎單元測試</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; background: #111827; color: #f3f4f6; padding: 24px; max-width: 860px; margin: 0 auto; }
+    h1 { color: #ef4444; font-style: italic; margin-bottom: 8px; }
+    .summary { padding: 14px 18px; border-radius: 10px; font-weight: 700; margin: 16px 0; }
+    .pass-bg { background: #064e3b; color: #6ee7b7; border: 1px solid #10b981; }
+    .fail-bg { background: #7f1d1d; color: #fca5a5; border: 1px solid #ef4444; }
+    .case { background: #1f2937; padding: 12px 16px; border-radius: 8px; margin-bottom: 10px; border-left: 4px solid #10b981; }
+    .case.fail { border-left-color: #ef4444; }
+    .err { color: #fca5a5; font-family: monospace; margin-top: 6px; font-size: 13px; }
+  </style>
+</head>
+<body>
+  <h1>F1 FAMILY 2027 · Scoring Engine Unit Tests</h1>
+  <div id="summary" class="summary">Running tests...</div>
+  <div id="results"></div>
+
+  <script type="module">
+    import { runAllTests } from './scoringEngine.test.js';
+
+    const results = runAllTests();
+    const failed = results.filter((r) => !r.passed).length;
+    const summaryEl = document.getElementById('summary');
+    summaryEl.className = `summary ${failed === 0 ? 'pass-bg' : 'fail-bg'}`;
+    summaryEl.textContent = failed === 0
+      ? `✅ ALL ${results.length} TESTS PASSED (0 Failed)`
+      : `❌ ${failed} / ${results.length} TESTS FAILED`;
+
+    const container = document.getElementById('results');
+    container.innerHTML = results.map((r) => `
+      <div class="case ${r.passed ? 'pass' : 'fail'}">
+        <div>${r.passed ? '✅' : '❌'} ${r.name}</div>
+        ${r.error ? `<div class="err">${r.error}</div>` : ''}
+      </div>
+    `).join('');
+
+    window.__TEST_RESULTS__ = { total: results.length, failed, results };
+  </script>
+</body>
+</html>

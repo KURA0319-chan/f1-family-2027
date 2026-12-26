@@ -1,0 +1,186 @@
+:root {
+  --f1-red: #dc2626;
+  --f1-carbon: #111827;
+  --f1-bg: #f3f4f6;
+}
+
+body {
+  font-family: 'Noto Sans TC', system-ui, -apple-system, sans-serif;
+  background-color: var(--f1-bg);
+  color: #111827;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.font-f1 {
+  font-family: 'Montserrat', 'Noto Sans TC', sans-serif;
+  font-weight: 900;
+  font-style: italic;
+  letter-spacing: -0.02em;
+}
+
+/* F1 TV 碳纖維斜紋頂部裝飾 */
+.carbon-header {
+  background-color: #111827;
+  background-image:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.04) 25%, transparent 25%),
+    linear-gradient(225deg, rgba(255, 255, 255, 0.04) 25%, transparent 25%),
+    linear-gradient(45deg, rgba(255, 255, 255, 0.04) 25%, transparent 25%),
+    linear-gradient(315deg, rgba(255, 255, 255, 0.04) 25%, #111827 25%);
+  background-position: 8px 0, 8px 0, 0 0, 0 0;
+  background-size: 16px 16px;
+  background-repeat: repeat;
+}
+
+/* F1 TV 雙向名次變動動畫：上升綠色脈衝 (Overtake Glow) */
+@keyframes overtakePulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.65), 0 8px 24px -4px rgba(16, 185, 129, 0.25);
+    border-color: #10b981;
+  }
+  50% {
+    box-shadow: 0 0 0 8px rgba(16, 185, 129, 0), 0 12px 28px -4px rgba(16, 185, 129, 0.45);
+    border-color: #34d399;
+  }
+}
+
+.overtake-glow {
+  border: 2px solid #10b981 !important;
+  animation: overtakePulse 1.8s ease-in-out 4;
+}
+
+/* F1 TV 雙向名次變動動畫：下降紅色警示 (Drop Glow) */
+@keyframes dropPulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.65), 0 8px 24px -4px rgba(239, 68, 68, 0.25);
+    border-color: #ef4444;
+  }
+  50% {
+    box-shadow: 0 0 0 8px rgba(239, 68, 68, 0), 0 12px 28px -4px rgba(239, 68, 68, 0.45);
+    border-color: #f87171;
+  }
+}
+
+.drop-glow {
+  border: 2px solid #ef4444 !important;
+  animation: dropPulse 1.8s ease-in-out 4;
+}
+
+/* 左上角斜貼名次變動標籤 */
+.rank-change-ribbon {
+  position: absolute;
+  top: 10px;
+  left: -8px;
+  transform: rotate(-8deg);
+  z-index: 10;
+  padding: 2px 10px;
+  font-size: 0.72rem;
+  font-weight: 900;
+  border-radius: 6px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.22);
+  letter-spacing: 0.03em;
+}
+
+/* 封王紅底閃爍動畫 */
+@keyframes clinchFlash {
+  0%, 100% {
+    background-color: #dc2626;
+    box-shadow: 0 0 12px rgba(220, 38, 38, 0.8);
+    transform: scale(1);
+  }
+  50% {
+    background-color: #991b1b;
+    box-shadow: 0 0 22px rgba(239, 68, 68, 1);
+    transform: scale(1.04);
+  }
+}
+
+.clinched-badge {
+  animation: clinchFlash 1.2s ease-in-out infinite;
+}
+
+/* Leaflet 地圖自訂分站編號標記 */
+.f1-map-pin {
+  width: 22px;
+  height: 22px;
+  border-radius: 9999px;
+  border: 2px solid #ffffff;
+  color: #ffffff;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 900;
+  font-size: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.7);
+  transition: transform 0.15s ease;
+}
+
+.f1-map-pin:hover {
+  transform: scale(1.28);
+  z-index: 999;
+}
+
+.f1-map-pin.completed {
+  background-color: #10b981;
+}
+
+.f1-map-pin.future {
+  background-color: #1f2937;
+  border-color: #e5e7eb;
+  color: #f9fafb;
+}
+
+.f1-map-pin.canceled {
+  background-color: #6b7280;
+  opacity: 0.5;
+}
+
+@keyframes nextRaceBeacon {
+  0% {
+    box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.9);
+  }
+  70% {
+    box-shadow: 0 0 0 14px rgba(220, 38, 38, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(220, 38, 38, 0);
+  }
+}
+
+.f1-map-pin.upcoming-next {
+  width: 26px;
+  height: 26px;
+  font-size: 11px;
+  background-color: #dc2626;
+  border: 2.5px solid #ffffff;
+  animation: nextRaceBeacon 1.6s infinite;
+}
+
+/* 真實賽道 GPS SVG 雙層競速線條 */
+.circuit-svg-asphalt {
+  stroke: rgba(255, 255, 255, 0.22);
+  stroke-width: 7.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+}
+
+.circuit-svg-path {
+  stroke: #ef4444;
+  stroke-width: 3.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+  filter: drop-shadow(0 0 5px rgba(239, 68, 68, 0.65));
+}
+
+/* 手機底部導覽預留安全距 */
+.pb-mobile-nav {
+  padding-bottom: calc(5.2rem + env(safe-area-inset-bottom, 0px));
+}
+
+@media (min-width: 768px) {
+  .pb-mobile-nav {
+    padding-bottom: 2.5rem;
+  }
+}
