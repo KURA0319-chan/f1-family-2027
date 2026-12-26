@@ -174,7 +174,7 @@ body {
   filter: drop-shadow(0 0 5px rgba(239, 68, 68, 0.65));
 }
 
-/* Apple Liquid Glass 手機懸浮液態玻璃底部導覽列 */
+/* Apple Liquid Glass 手機懸浮液態玻璃底部導覽列（高透明清透版） */
 .liquid-glass-dock {
   position: fixed;
   left: 16px;
@@ -186,18 +186,18 @@ body {
   border-radius: 9999px;
   background: linear-gradient(
     180deg,
-    rgba(255, 255, 255, 0.68) 0%,
-    rgba(248, 250, 252, 0.52) 55%,
-    rgba(255, 255, 255, 0.62) 100%
+    rgba(255, 255, 255, 0.26) 0%,
+    rgba(255, 255, 255, 0.12) 55%,
+    rgba(255, 255, 255, 0.22) 100%
   );
-  -webkit-backdrop-filter: blur(26px) saturate(210%);
-  backdrop-filter: blur(26px) saturate(210%);
-  border: 1px solid rgba(255, 255, 255, 0.78);
+  -webkit-backdrop-filter: blur(14px) saturate(190%);
+  backdrop-filter: blur(14px) saturate(190%);
+  border: 1px solid rgba(255, 255, 255, 0.62);
   box-shadow:
-    0 14px 34px -6px rgba(17, 24, 39, 0.22),
-    0 4px 12px -2px rgba(17, 24, 39, 0.1),
-    inset 0 1.5px 1px rgba(255, 255, 255, 0.95),
-    inset 0 -1.5px 2px rgba(17, 24, 39, 0.08);
+    0 12px 30px -6px rgba(17, 24, 39, 0.2),
+    0 2px 8px -2px rgba(17, 24, 39, 0.08),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.88),
+    inset 0 -1.5px 2px rgba(17, 24, 39, 0.1);
   overflow: hidden;
 }
 
@@ -208,8 +208,8 @@ body {
   border-radius: 9999px;
   background: linear-gradient(
     180deg,
-    rgba(255, 255, 255, 0.52) 0%,
-    rgba(255, 255, 255, 0.04) 48%,
+    rgba(255, 255, 255, 0.34) 0%,
+    rgba(255, 255, 255, 0.02) 45%,
     rgba(255, 255, 255, 0) 100%
   );
   pointer-events: none;
@@ -225,8 +225,9 @@ body {
   justify-content: center;
   padding: 7px 4px;
   border-radius: 9999px;
-  color: #374151;
-  font-weight: 700;
+  color: #1f2937;
+  font-weight: 800;
+  text-shadow: 0 1px 6px rgba(255, 255, 255, 0.75);
   transition: all 0.26s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -239,13 +240,13 @@ body {
   font-weight: 900;
   background: linear-gradient(
     180deg,
-    rgba(255, 255, 255, 0.88) 0%,
-    rgba(255, 255, 255, 0.64) 100%
+    rgba(255, 255, 255, 0.44) 0%,
+    rgba(255, 255, 255, 0.22) 100%
   );
   box-shadow:
-    0 3px 10px rgba(17, 24, 39, 0.1),
-    inset 0 1px 1px rgba(255, 255, 255, 1),
-    inset 0 -1px 1px rgba(220, 38, 38, 0.1);
+    0 2px 8px rgba(17, 24, 39, 0.08),
+    inset 0 1px 1px rgba(255, 255, 255, 0.92),
+    inset 0 -1px 1px rgba(220, 38, 38, 0.08);
 }
 
 /* 手機底部導覽預留安全距 */
